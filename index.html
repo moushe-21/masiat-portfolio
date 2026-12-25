@@ -3,70 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masiat Rahman | Data Science & AI Portfolio</title>
-    <!-- Tailwind CSS -->
+    <title>Masiat Rahman | Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-   <style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #1f261e;
-            color: #fafaf9;
+            background-color: #100205;
+            color: #fdf2f4;
+            /* হুবহু স্ক্রিনশটের মতো ওপরে বারগান্ডি ও নিচে গভীর কালো শেড */
             background-image: 
-                radial-gradient(at 15% 15%, rgba(217, 119, 6, 0.24) 0px, transparent 50%),
-                radial-gradient(at 85% 85%, rgba(120, 113, 108, 0.2) 0px, transparent 50%);
+                radial-gradient(at 20% 0%, rgba(122, 16, 42, 0.75) 0px, transparent 58%),
+                radial-gradient(at 80% 0%, rgba(92, 12, 32, 0.65) 0px, transparent 55%),
+                linear-gradient(180deg, #3b0a17 0%, #1d040a 42%, #0d0204 75%, #070102 100%);
             background-attachment: fixed;
+            min-height: 100vh;
+        }
+        .font-mono-code {
+            font-family: 'Fira Code', monospace;
         }
         .glass-card {
-            background: rgba(39, 48, 38, 0.65);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(251, 191, 36, 0.18);
+            background: rgba(34, 8, 14, 0.58);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(251, 207, 213, 0.14);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+        }
+        nav {
+            background: rgba(16, 3, 7, 0.85) !important;
+            border-bottom: 1px solid rgba(251, 207, 213, 0.1);
+        }
+        /* সব বাটনের জন্য Indigo-to-Cyan গ্র্যাডিয়েন্ট ও গ্লো */
+        .btn-gradient,
+        button {
+            background: linear-gradient(90deg, #6366f1 0%, #3b82f6 50%, #06b6d4 100%) !important;
+            color: #ffffff !important;
+            border: none !important;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35), 0 0 15px rgba(6, 182, 212, 0.25) !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+        }
+        .btn-gradient:hover,
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(99, 102, 241, 0.5), 0 0 20px rgba(6, 182, 212, 0.4) !important;
+        }
+        .profile-ring {
+            background: linear-gradient(135deg, #6366f1, #06b6d4, #ec4899);
+            padding: 4px;
+            border-radius: 9999px;
+        }
+
+        /* Showcase Card Animations */
+        @keyframes barPulse {
+            0%, 100% { transform: scaleY(1); opacity: 0.9; }
+            50% { transform: scaleY(0.65); opacity: 1; }
+        }
+        .bar-anim {
+            transform-origin: bottom;
+            animation: barPulse 2.2s ease-in-out infinite;
+        }
+        @keyframes chipGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.5), 0 0 45px rgba(99, 102, 241, 0.25); transform: scale(1); }
+            50% { box-shadow: 0 0 35px rgba(139, 92, 246, 0.8), 0 0 70px rgba(6, 182, 212, 0.35); transform: scale(1.06); }
+        }
+        .chip-pulse {
+            animation: chipGlow 2.6s ease-in-out infinite;
+        }
+        @keyframes progressFill {
+            0% { width: 15%; }
+            50% { width: 78%; }
+            100% { width: 94%; }
+        }
+        .progress-anim {
+            animation: progressFill 3.5s ease-in-out infinite alternate;
         }
     </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
 
     <!-- Navbar -->
-    <nav class="sticky top-0 z-50 backdrop-blur-md bg-[#0b0d17]/75 border-b border-white/5">
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md">
         <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="#" class="text-lg font-bold tracking-tight text-white">
-                Masiat<span class="text-indigo-400">.</span>
-            </a>
-            <div class="flex items-center gap-6 text-sm font-medium text-gray-300">
-                <a href="#skills" class="hover:text-white transition">Skills</a>
-                <a href="#projects" class="hover:text-white transition">Projects</a>
-                <a href="https://github.com/moushe-21" target="_blank" class="px-4 py-1.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/30 transition">
+            <a href="#" class="text-xl font-bold tracking-tight text-white">Masiat.</a>
+            <div class="flex items-center space-x-6 text-sm font-medium">
+                <a href="#skills" class="text-rose-100/80 hover:text-white transition">Skills</a>
+                <a href="#showcase" class="text-rose-100/80 hover:text-white transition">Showcase</a>
+                <a href="https://github.com/moushe-21" target="_blank" rel="noopener noreferrer" class="btn-gradient px-4 py-1.5 rounded-full text-xs font-semibold">
                     GitHub
                 </a>
             </div>
         </div>
     </nav>
 
-    <!-- Main Container -->
-    <main class="flex-grow max-w-6xl mx-auto px-6 w-full">
-
-        <!-- Hero Section -->
-        <section class="py-16 md:py-24 flex flex-col-reverse md:flex-row items-center justify-between gap-12">
-            <!-- Hero Text & Buttons -->
-            <div class="text-center md:text-left max-w-xl">
-                <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">
-                    Hi, I'm Masiat Rahman
-                </h1>
-                <p class="text-lg sm:text-xl font-medium text-indigo-300 mb-4">
-                    Machine Learning Engineer & Data Scientist
-                </p>
-                <p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-8">
+    <!-- Hero Section -->
+    <section class="min-h-[88vh] flex items-center pt-24 pb-12 px-6">
+        <div class="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="space-y-3">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">
+                        Hi, I'm Masiat Rahman
+                    </h1>
+                    <p class="text-xl sm:text-2xl font-medium text-indigo-300">
+                        Machine Learning Engineer & Data Scientist
+                    </p>
+                </div>
+                <p class="text-base sm:text-lg text-rose-100/75 max-w-xl leading-relaxed">
                     I transform raw data into actionable insights and build intelligent AI solutions using Python, SQL, and Pandas.
                 </p>
-
-                <!-- Action Buttons -->
-                <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
-                    <a href="#projects" class="px-5 py-2.5 rounded-lg bg-white text-gray-950 text-sm font-semibold hover:bg-gray-200 transition shadow-md">
-                        Explore Projects
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="#showcase" class="btn-gradient px-6 py-3 rounded-xl font-semibold text-sm inline-flex items-center gap-2">
+                        Explore Showcase
                     </a>
-                    <a href="https://github.com/moushe-21" target="_blank" class="px-5 py-2.5 rounded-lg glass-card text-white text-sm font-medium hover:bg-white/10 transition flex items-center gap-2">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <a href="https://github.com/moushe-21" target="_blank" rel="noopener noreferrer" class="btn-gradient px-6 py-3 rounded-xl font-semibold text-sm inline-flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
                         </svg>
                         GitHub
@@ -75,178 +125,122 @@
             </div>
 
             <!-- Profile Image -->
-            <div class="relative">
-                <div class="w-48 h-48 sm:w-64 sm:h-64 rounded-full p-1 bg-gradient-to-tr from-indigo-500 via-purple-500 to-cyan-400 shadow-2xl shadow-indigo-500/20">
-                    <img 
-                        src="profile.png" 
-                        alt="Masiat Rahman" 
-                        class="w-full h-full object-cover rounded-full bg-[#0b0d17]"
-                    >
+            <div class="flex justify-center md:justify-end">
+                <div class="profile-ring w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 shadow-2xl">
+                    <img src="profile.png" alt="Masiat Rahman" class="w-full h-full object-cover rounded-full bg-[#100205]">
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="py-12">
-            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Core Skills & Tools</h2>
+    <!-- Core Skills & Tools -->
+    <section id="skills" class="py-12 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-7">Core Skills & Tools</h2>
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-                <div class="glass-card rounded-xl p-4 text-center hover:border-indigo-400/50 transition">
-                    <p class="text-white font-semibold text-sm">Python</p>
-                </div>
-                <div class="glass-card rounded-xl p-4 text-center hover:border-indigo-400/50 transition">
-                    <p class="text-white font-semibold text-sm">Pandas</p>
-                </div>
-                <div class="glass-card rounded-xl p-4 text-center hover:border-indigo-400/50 transition">
-                    <p class="text-white font-semibold text-sm">NumPy</p>
-                </div>
-                <div class="glass-card rounded-xl p-4 text-center hover:border-indigo-400/50 transition">
-                    <p class="text-white font-semibold text-sm">SQL</p>
-                </div>
-                <div class="glass-card rounded-xl p-4 text-center hover:border-indigo-400/50 transition">
-                    <p class="text-white font-semibold text-sm">Machine Learning</p>
-                </div>
-                <div class="glass-card rounded-xl p-4 text-center hover:border-indigo-400/50 transition">
-                    <p class="text-white font-semibold text-sm">Data Visualization</p>
-                </div>
+                <div class="glass-card rounded-xl py-4 px-4 text-center font-medium text-sm text-white hover:scale-105 transition">Python</div>
+                <div class="glass-card rounded-xl py-4 px-4 text-center font-medium text-sm text-white hover:scale-105 transition">Pandas</div>
+                <div class="glass-card rounded-xl py-4 px-4 text-center font-medium text-sm text-white hover:scale-105 transition">NumPy</div>
+                <div class="glass-card rounded-xl py-4 px-4 text-center font-medium text-sm text-white hover:scale-105 transition">SQL</div>
+                <div class="glass-card rounded-xl py-4 px-4 text-center font-medium text-sm text-white hover:scale-105 transition">Machine Learning</div>
+                <div class="glass-card rounded-xl py-4 px-4 text-center font-medium text-sm text-white hover:scale-105 transition">Data Visualization</div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Featured Projects Section (Auto-loaded from GitHub) -->
-        <section id="projects" class="py-12">
-            <div class="flex items-center justify-between mb-8">
-                <div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white">GitHub Projects</h2>
-                    <p class="text-gray-400 text-sm mt-1">Live repositories automatically fetched from my GitHub profile.</p>
-                </div>
-                <!-- Featured Projects Section (Animated AI Showcase) -->
-        <section id="projects" class="py-12">
-            <div class="flex items-center justify-between mb-8">
-                <div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white">AI & Data Science Showcase</h2>
-                    <p class="text-gray-400 text-sm mt-1">Interactive visual highlights of my machine learning and analytics focus areas.</p>
-                </div>
+    <!-- AI & Data Science Showcase -->
+    <section id="showcase" class="py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-10">
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-2">AI & Data Science Showcase</h2>
+                <p class="text-rose-100/70 text-sm sm:text-base">Interactive visual highlights of my machine learning and analytics focus areas.</p>
             </div>
 
-            <!-- ৩টি লাইভ অ্যানিমেটেড AI কার্ড (বাটন ছাড়া ক্লিন লুক) -->
-            <div class="grid md:grid-cols-3 gap-6">
-                
-                <!-- Card 1: Animated Data Bars -->
-                <div class="glass-card rounded-2xl p-6 border border-white/10 hover:border-cyan-400/50 transition">
-                    <div class="h-40 rounded-xl bg-[#070913] border border-white/5 mb-5 p-4 flex items-end justify-center gap-3 overflow-hidden relative">
-                        <span class="absolute top-3 left-3 flex items-center gap-1.5 text-[10px] text-cyan-400 font-medium">
-                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span> LIVE MODEL
-                        </span>
-                        <div class="w-6 bg-gradient-to-t from-indigo-600 to-cyan-400 rounded-t-md animate-bounce" style="height: 45%; animation-duration: 1.8s;"></div>
-                        <div class="w-6 bg-gradient-to-t from-indigo-600 to-cyan-400 rounded-t-md animate-bounce" style="height: 75%; animation-duration: 1.4s;"></div>
-                        <div class="w-6 bg-gradient-to-t from-indigo-600 to-cyan-400 rounded-t-md animate-bounce" style="height: 55%; animation-duration: 2.1s;"></div>
-                        <div class="w-6 bg-gradient-to-t from-indigo-600 to-cyan-400 rounded-t-md animate-bounce" style="height: 90%; animation-duration: 1.6s;"></div>
-                        <div class="w-6 bg-gradient-to-t from-indigo-600 to-cyan-400 rounded-t-md animate-bounce" style="height: 65%; animation-duration: 1.9s;"></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Live Model Animated Bar Chart -->
+                <div class="glass-card rounded-2xl p-5 flex flex-col gap-5">
+                    <div class="bg-[#0b0914] rounded-xl h-48 p-4 relative overflow-hidden flex items-end justify-center gap-3 border border-white/5">
+                        <span class="absolute top-3 left-4 text-[10px] font-semibold tracking-wider text-cyan-300 uppercase">Live Model</span>
+                        <div class="w-4 rounded-t-md bar-anim bg-gradient-to-t from-indigo-600 to-cyan-400" style="height: 45%; animation-delay: 0s;"></div>
+                        <div class="w-4 rounded-t-md bar-anim bg-gradient-to-t from-indigo-600 to-cyan-400" style="height: 75%; animation-delay: 0.3s;"></div>
+                        <div class="w-4 rounded-t-md bar-anim bg-gradient-to-t from-indigo-600 to-cyan-400" style="height: 55%; animation-delay: 0.6s;"></div>
+                        <div class="w-4 rounded-t-md bar-anim bg-gradient-to-t from-indigo-600 to-cyan-400" style="height: 90%; animation-delay: 0.2s;"></div>
+                        <div class="w-4 rounded-t-md bar-anim bg-gradient-to-t from-indigo-600 to-cyan-400" style="height: 68%; animation-delay: 0.5s;"></div>
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2">Data Analysis & EDA</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Transforming raw datasets into visual insights using Python, Pandas, and NumPy.</p>
+                    <div class="space-y-2 px-1">
+                        <h3 class="text-lg font-bold text-white">Data Analysis & EDA</h3>
+                        <p class="text-xs sm:text-sm text-rose-100/70 leading-relaxed">
+                            Transforming raw datasets into visual insights using Python, Pandas, and NumPy.
+                        </p>
+                    </div>
                 </div>
 
-                <!-- Card 2: Animated AI Neural Pulse -->
-                <div class="glass-card rounded-2xl p-6 border border-white/10 hover:border-indigo-400/50 transition">
-                    <div class="h-40 rounded-xl bg-[#070913] border border-white/5 mb-5 flex items-center justify-center relative overflow-hidden">
-                        <span class="absolute top-3 left-3 flex items-center gap-1.5 text-[10px] text-indigo-400 font-medium">
-                            <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span> NEURAL NET
+                <!-- Card 2: Neural Net Pulsing Chip -->
+                <div class="glass-card rounded-2xl p-5 flex flex-col gap-5">
+                    <div class="bg-[#0b0914] rounded-xl h-48 p-4 relative overflow-hidden flex items-center justify-center border border-white/5">
+                        <span class="absolute top-3 left-4 text-[10px] font-semibold tracking-wider text-indigo-300 uppercase flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span> Neural Net
                         </span>
-                        <div class="absolute w-28 h-28 rounded-full border border-indigo-500/30 animate-ping" style="animation-duration: 3s;"></div>
-                        <div class="absolute w-20 h-20 rounded-full border border-purple-500/40 animate-spin" style="animation-duration: 8s; border-style: dashed;"></div>
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/50 animate-pulse">
-                            <i data-lucide="cpu" class="w-6 h-6 text-white"></i>
+                        <div class="chip-pulse w-20 h-20 rounded-full bg-indigo-500/20 flex items-center justify-center border border-indigo-400/30">
+                            <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                                </svg>
+                            </div>
                         </div>
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2">Machine Learning Models</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Exploring predictive modeling, classification, and intelligent AI workflows.</p>
-                </div>
-
-                <!-- Card 3: Animated Code / Terminal Scanner -->
-                <div class="glass-card rounded-2xl p-6 border border-white/10 hover:border-purple-400/50 transition">
-                    <div class="h-40 rounded-xl bg-[#070913] border border-white/5 mb-5 p-4 flex flex-col justify-center gap-2.5 font-mono text-[11px] relative overflow-hidden">
-                        <span class="absolute top-3 left-3 flex items-center gap-1.5 text-[10px] text-emerald-400 font-medium font-sans">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> TRAINING...
-                        </span>
-                        <div class="mt-4 text-gray-300"><span class="text-purple-400">import</span> pandas <span class="text-purple-400">as</span> pd</div>
-                        <div class="text-gray-300"><span class="text-cyan-400">model</span>.fit(X_train, y_train)</div>
-                        <div class="w-full bg-white/10 rounded-full h-1.5 overflow-hidden mt-1">
-                            <div class="bg-gradient-to-r from-emerald-400 to-cyan-400 h-full rounded-full animate-pulse w-4/5"></div>
-                        </div>
-                        <div class="text-emerald-400 text-[10px]">Accuracy: 94.2% ✓</div>
+                    <div class="space-y-2 px-1">
+                        <h3 class="text-lg font-bold text-white">Machine Learning Models</h3>
+                        <p class="text-xs sm:text-sm text-rose-100/70 leading-relaxed">
+                            Exploring predictive modeling, classification, and intelligent AI workflows.
+                        </p>
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2">Python & SQL Scripting</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Writing clean queries, automating pipelines, and solving data problems.</p>
                 </div>
 
+                <!-- Card 3: Training Code Terminal -->
+                <div class="glass-card rounded-2xl p-5 flex flex-col gap-5">
+                    <div class="bg-[#0b0914] rounded-xl h-48 p-4 relative overflow-hidden flex flex-col justify-between border border-white/5 font-mono-code text-xs">
+                        <span class="text-[10px] font-semibold tracking-wider text-emerald-400 uppercase flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Training...
+                        </span>
+                        <div class="space-y-1.5 text-slate-300">
+                            <p><span class="text-purple-400">import</span> pandas <span class="text-purple-400">as</span> pd</p>
+                            <p><span class="text-cyan-400">model</span>.fit(X_train, y_train)</p>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 progress-anim rounded-full"></div>
+                            </div>
+                            <p class="text-[11px] text-emerald-400">Accuracy: 94.2% ✓</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 px-1">
+                        <h3 class="text-lg font-bold text-white">Python & SQL Scripting</h3>
+                        <p class="text-xs sm:text-sm text-rose-100/70 leading-relaxed">
+                            Writing clean queries, automating pipelines, and solving data problems.
+                        </p>
+                    </div>
+                </div>
             </div>
 
-            <!-- নিচের একক ও ক্লিন Visit GitHub বাটন -->
-            <div class="mt-10 text-center">
-                <a href="https://github.com/moushe-21" target="_blank" class="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white font-semibold text-sm hover:opacity-90 transition shadow-lg shadow-indigo-500/25">
-                    Visit GitHub <i data-lucide="external-link" class="w-4 h-4"></i>
+            <!-- Visit GitHub Button -->
+            <div class="text-center mt-12">
+                <a href="https://github.com/moushe-21" target="_blank" rel="noopener noreferrer" class="btn-gradient px-8 py-3.5 rounded-xl font-semibold text-sm inline-flex items-center gap-2">
+                    Visit GitHub ↗
                 </a>
             </div>
-        </section>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 px-6 text-center border-t border-white/10 mt-8">
+        <p class="text-sm text-rose-100/50">
+            © 2026 Masiat Rahman. All rights reserved.
+        </p>
     </footer>
 
-    <!-- Scripts -->
-    <script>
-        lucide.createIcons();
-
-        // GitHub API থেকে আপনার আসল প্রজেক্টগুলো অটোমেটিক লোড করার কোড
-        async function loadGitHubProjects() {
-            const username = 'moushe-21';
-            const container = document.getElementById('github-projects');
-            
-            try {
-                const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=9`);
-                const repos = await response.json();
-
-                // আপনার প্রোফাইল README ও বর্তমান পোর্টফোলিও রিপো বাদ দিয়ে বাকি প্রজেক্টগুলো দেখাবে
-                const projects = repos.filter(repo => 
-                    repo.name.toLowerCase() !== username.toLowerCase() && 
-                    repo.name !== 'masiat-portfolio' &&
-                    !repo.fork
-                ).slice(0, 6);
-
-                if (projects.length === 0) {
-                    container.innerHTML = `<p class="text-gray-400 col-span-full text-center">No public projects found yet. Coming soon!</p>`;
-                    return;
-                }
-
-                container.innerHTML = projects.map(repo => {
-                    const description = repo.description 
-                        ? repo.description 
-                        : 'A coding project built and maintained on GitHub.';
-                    const language = repo.language ? repo.language : 'Code';
-                    const updatedDate = new Date(repo.updated_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-
-                    return `
-                        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1.5 transition duration-300 border border-white/10 hover:border-indigo-400/50">
-                            <div>
-                                <div class="flex items-start justify-between gap-2 mb-3">
-                                    <h3 class="text-lg font-bold text-white break-words">${repo.name.replace(/-/g, ' ')}</h3>
-                                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 whitespace-nowrap">${language}</span>
-                                </div>
-                                <p class="text-gray-400 text-sm leading-relaxed mb-6">${description}</p>
-                            </div>
-                            <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                                <span class="text-xs text-gray-500">Updated: ${updatedDate}</span>
-                                <a href="${repo.html_url}" target="_blank" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5 transition">
-                                    View Code <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                                </a>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-                lucide.createIcons();
-            } catch (error) {
-                container.innerHTML = `<p class="text-rose-400 col-span-full text-center text-sm">Could not load projects right now. Please visit <a href="https://github.com/${username}" target="_blank" class="underline text-white">GitHub</a>.</p>`;
-            }
-        }
-
+</body>
+</html>
         loadGitHubProjects();
     </script>
 </body>
